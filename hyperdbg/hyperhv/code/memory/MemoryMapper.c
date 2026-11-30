@@ -1823,7 +1823,7 @@ MemoryMapperReadMemorySafeFromVmxNonRootByPhysicalAddress(UINT64 PaAddressToRead
  * @return BOOLEAN whether was successful or not
  */
 BOOLEAN
-MemoryMapperWriteMemorySafeFromVmxNonRootyPhysicalAddress(UINT64 DestinationPa,
+MemoryMapperWriteMemorySafeFromVmxNonRootPhysicalAddress(UINT64 DestinationPa,
                                                           PVOID  Source,
                                                           SIZE_T SizeToWrite)
 {

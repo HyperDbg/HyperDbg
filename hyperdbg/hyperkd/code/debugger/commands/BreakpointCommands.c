@@ -836,9 +836,9 @@ BreakpointWrite(PDEBUGGEE_BP_DESCRIPTOR BreakpointDescriptor, BOOLEAN SwitchToTa
     //
     if (SwitchToTargetMemoryLayout)
     {
-        MemoryMapperWriteMemorySafeFromVmxNonRootyPhysicalAddress(BreakpointDescriptor->PhysAddress,
-                                                                  (PVOID)&BreakpointByte,
-                                                                  sizeof(BYTE));
+        MemoryMapperWriteMemorySafeFromVmxNonRootPhysicalAddress(BreakpointDescriptor->PhysAddress,
+                                                                 (PVOID)&BreakpointByte,
+                                                                 sizeof(BYTE));
     }
     else
     {
@@ -1061,7 +1061,7 @@ BreakpointAddNew(PDEBUGGEE_BP_PACKET BpDescriptorArg, BOOLEAN SwitchToTargetMemo
     BreakpointDescriptor->BreakpointId      = g_MaximumBreakpointId;
     BreakpointDescriptor->Address           = BpDescriptorArg->Address;
     BreakpointDescriptor->PhysAddress       = VirtualAddressToPhysicalAddressByProcessCr3((PVOID)BpDescriptorArg->Address,
-                                                                                    GuestCr3);
+                                                                                          GuestCr3);
     BreakpointDescriptor->Core              = BpDescriptorArg->Core;
     BreakpointDescriptor->Pid               = BpDescriptorArg->Pid;
     BreakpointDescriptor->Tid               = BpDescriptorArg->Tid;

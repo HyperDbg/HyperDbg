@@ -719,7 +719,7 @@ MemoryMapperWriteMemoryUnsafe(_Inout_ UINT64 Destination,
                               _In_ UINT32    TargetProcessId);
 
 IMPORT_EXPORT_VMM BOOLEAN
-MemoryMapperWriteMemorySafeFromVmxNonRootyPhysicalAddress(_In_ UINT64 DestinationPa,
+MemoryMapperWriteMemorySafeFromVmxNonRootPhysicalAddress(_In_ UINT64 DestinationPa,
                                                           _In_ PVOID  Source,
                                                           _In_ SIZE_T SizeToWrite);
 
