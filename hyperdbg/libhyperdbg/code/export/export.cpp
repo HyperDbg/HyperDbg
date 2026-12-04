@@ -744,9 +744,19 @@ hyperdbg_u_start_process(const WCHAR * path)
 BOOLEAN
 hyperdbg_u_start_process_with_args(const WCHAR * path, const WCHAR * arguments)
 {
+    if (path != NULL && arguments != NULL && arguments[0] != 0)
+    {
+        std::basic_string<WCHAR> CommandLine = UdBuildCommandLine(path, arguments);
+
+        return UdAttachToProcess(NULL,
+                                 path,
+                                 CommandLine.c_str(),
+                                 FALSE);
+    }
+
     return UdAttachToProcess(NULL,
                              path,
-                             arguments,
+                             NULL,
                              FALSE);
 }
 

@@ -147,6 +147,8 @@ CommandStart(vector<CommandToken> CommandTokens, string Command)
     //
     if (Arguments.empty())
     {
+        g_StartCommandPathAndArguments.clear();
+
         //
         // TEMPORARY LINUX SHIM (same as in pe.cpp/dump.cpp): the path is a
         // std::wstring of native wchar_t (4 bytes on Linux), but UdAttachToProcess
@@ -163,15 +165,19 @@ CommandStart(vector<CommandToken> CommandTokens, string Command)
     }
     else
     {
+        std::wstring ArgumentsW;
+
         //
         // Remove the last space
         //
         Arguments.pop_back();
 
         //
-        // Convert arguments to wstring if it's not empty
+        // Convert arguments to wstring and prepend the quoted executable path
+        // so CreateProcessW receives argv[0]
         //
-        StringToWString(g_StartCommandPathAndArguments, Arguments);
+        StringToWString(ArgumentsW, Arguments);
+        g_StartCommandPathAndArguments = UdBuildCommandLine(g_StartCommandPath.c_str(), ArgumentsW.c_str());
 
         //
         // TEMPORARY LINUX SHIM (same as in pe.cpp/dump.cpp): the path/arguments
