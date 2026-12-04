@@ -86,6 +86,38 @@ UdAttachToProcess(UINT32        TargetPid,
                   const WCHAR * CommandLine,
                   BOOLEAN       RunCallbackAtTheFirstInstruction);
 
+#ifdef __cplusplus
+/**
+ * @brief Build a process command line by prepending the quoted executable path
+ *
+ * @tparam CharT character type
+ * @param Path executable path
+ * @param Arguments optional arguments string
+ * @return std::basic_string<CharT> formatted command line
+ */
+template <typename CharT>
+inline std::basic_string<CharT>
+UdBuildCommandLine(const CharT * Path, const CharT * Arguments)
+{
+    std::basic_string<CharT> CommandLine;
+
+    CommandLine.push_back(static_cast<CharT>('"'));
+    if (Path != NULL)
+    {
+        CommandLine.append(Path);
+    }
+    CommandLine.push_back(static_cast<CharT>('"'));
+
+    if (Arguments != NULL && Arguments[0] != static_cast<CharT>(0))
+    {
+        CommandLine.push_back(static_cast<CharT>(' '));
+        CommandLine.append(Arguments);
+    }
+
+    return CommandLine;
+}
+#endif
+
 BOOLEAN
 UdKillProcess(UINT32 TargetPid);
 
