@@ -35,6 +35,8 @@ CommandEptHook2Help()
     ShowMessages("\t\te.g : !epthook2 fffff801deadb000 core 2 pid 400\n");
     ShowMessages("\t\te.g : !epthook2 fffff801deadb000 script { printf(\"hook triggered at: %%llx\\n\", $context); }\n");
     ShowMessages("\t\te.g : !epthook2 fffff801deadb000 asm code { nop; nop; nop }\n");
+
+    ShowMessages("\nnote: this command only supports kernel-mode addresses, use '!epthook' for user-mode addresses\n");
 }
 
 /**

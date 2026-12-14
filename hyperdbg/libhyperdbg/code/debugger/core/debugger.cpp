@@ -638,6 +638,12 @@ ShowErrorMessage(UINT32 Error)
                      Error);
         break;
 
+    case DEBUGGER_ERROR_EPTHOOK2_IS_NOT_SUPPORTED_ON_USER_MODE_ADDRESSES:
+        ShowMessages("err, the '!epthook2' command only supports kernel-mode addresses, "
+                     "please use the '!epthook' command for hooking user-mode addresses (%x)\n",
+                     Error);
+        break;
+
     default:
         ShowMessages("err, error not found (%x)\n",
                      Error);
