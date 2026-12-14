@@ -653,6 +653,12 @@
  */
 #define DEBUGGER_ERROR_CANNOT_INITIALIZE_DEBUGGER 0xc0000065
 
+/**
+ * @brief error, the !epthook2 (detours hook) is not supported on user-mode addresses
+ *
+ */
+#define DEBUGGER_ERROR_EPTHOOK2_IS_NOT_SUPPORTED_ON_USER_MODE_ADDRESSES 0xc0000066
+
 //
 // WHEN YOU ADD ANYTHING TO THIS LIST OF ERRORS, THEN
 // MAKE SURE TO ADD AN ERROR MESSAGE TO ShowErrorMessage(UINT32 Error)

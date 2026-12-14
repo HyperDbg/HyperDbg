@@ -278,6 +278,20 @@ ValidateEventEptHookHiddenBreakpointAndInlineHooks(PDEBUGGER_GENERAL_EVENT_DETAI
     }
 
     //
+    // The detours hook (!epthook2) redirects the execution to a kernel-mode handler,
+    // so a user-mode thread that reaches the hook faults and the process is terminated.
+    // Kernel-mode addresses are in the upper half of the address space, thus, 
+	// any address in the lower half is rejected
+    //
+    if (EventDetails->EventType == HIDDEN_HOOK_EXEC_DETOURS &&
+        (EventDetails->Options.OptionalParam1 & 0x8000000000000000ull) == 0)
+    {
+        ResultsToReturn->IsSuccessful = FALSE;
+        ResultsToReturn->Error        = DEBUGGER_ERROR_EPTHOOK2_IS_NOT_SUPPORTED_ON_USER_MODE_ADDRESSES;
+        return FALSE;
+    }
+
+    //
     // Check whether address is valid or not based on whether the event needs
     // to be applied directly from VMX-root mode or not
     //
